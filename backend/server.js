@@ -1,6 +1,6 @@
 // Lightweight backend API for the “Lightweight Tracker” app.
 // Uses Express for routes and SQLite for persistent storage.
-// This is intentionally minimal: a single `entries` table stores both weight and meal logs.
+// This is intentionally minimal: a single entries table stores both weigth and meal logs.
 
 const express = require('express');
 const cors = require('cors');
@@ -11,7 +11,7 @@ const app = express();
 const PORT = process.env.PORT || 4000;
 const DB_PATH = path.join(__dirname, 'data.sqlite');
 
-// Create or open the SQLite database file.
+//Create or open the SQLite database file
 const db = new sqlite3.Database(DB_PATH);
 
 // Set up the entries table and ensure schema is compatible with the frontend.
@@ -42,7 +42,6 @@ db.serialize(() => {
 app.use(cors());
 app.use(express.json());
 
-// Health endpoint (useful for quick smoke tests or container health checks).
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
 });
@@ -67,7 +66,6 @@ app.get('/api/entries', (req, res) => {
 app.post('/api/entries', (req, res) => {
   const { date, kind, calories, weight, note, mealType } = req.body;
 
-  // Basic validation for required fields.
   if (!date || !kind || !['weight', 'meal'].includes(kind)) {
     return res
       .status(400)
@@ -128,7 +126,7 @@ app.post('/api/entries', (req, res) => {
   stmt.finalize();
 });
 
-// Update an existing entry by id. Allows inline editing from the frontend.
+// Update an existing entry by id and allwos inline editing from the frontend
 app.put('/api/entries/:id', (req, res) => {
   const id = Number(req.params.id);
   if (!Number.isInteger(id)) {
@@ -207,8 +205,8 @@ app.put('/api/entries/:id', (req, res) => {
   stmt.finalize();
 });
 
-// Remove an entry by id.
-// The frontend calls this when the user clicks the “✕” delete button.
+//Remove an entry by id.
+//The frontend calls this when the user clicks the “✕” delete button.
 app.delete('/api/entries/:id', (req, res) => {
   const id = Number(req.params.id);
   if (!Number.isInteger(id)) {

@@ -26,6 +26,8 @@ type FoodEstimate = {
   unitLabel: string;
 };
 
+// A simple lookup table for common foods to provide quick calorie estimates based on user input.
+//Ideally, in future would use external API or a more comprehensive database, but this serves as a basic starting point for common items.
 const FOOD_LOOKUP: FoodEstimate[] = [
   { name: 'Egg (large)', keywords: ['egg'], caloriesPerUnit: 78, unitLabel: 'per egg' },
   {
@@ -221,7 +223,6 @@ const FOOD_LOOKUP: FoodEstimate[] = [
 // Format YYYY-MM-DD dates into a localized string, avoiding timezone shifts that can
 // happen when parsing with the browser's Date constructor directly.
 function formatDateLabel(dateString: string) {
-  // Treat date as plain text to avoid timezone shifts
   const [year, month, day] = dateString.split('-').map((part) => Number(part));
   if (!year || !month || !day) return dateString;
   const d = new Date(year, month - 1, day);
@@ -229,7 +230,7 @@ function formatDateLabel(dateString: string) {
 }
 
 function App() {
-  // --- Component state ---
+  // Component States
   const [entries, setEntries] = useState<Entry[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -256,7 +257,7 @@ function App() {
   const [portionCount, setPortionCount] = useState('1');
 
   // Load existing entries from the backend on component mount.
-  // This keeps the UI in sync with the server state.
+  // Keeps the UI in sync with the server state
   useEffect(() => {
     const fetchEntries = async () => {
       try {
@@ -307,8 +308,7 @@ function App() {
     };
   }, [foodQuery, portionCount]);
 
-  // Submit a new entry (weight or meal) to the backend.
-  // `kindOverride` is used to force the entry kind from the active tab.
+  // Submit a new entry (weight or meal) to the backend
   const handleSubmit = async (e: React.FormEvent, kindOverride?: EntryKind) => {
     e.preventDefault();
     setError(null);
@@ -365,7 +365,7 @@ function App() {
     }
   };
 
-  // Delete an entry on the backend and remove it from local state.
+  // Delete an entry on the backend and remove it from local state
   const handleDelete = async (id: number) => {
     setError(null);
     try {
@@ -529,7 +529,6 @@ function App() {
                   void handleSubmit(e, 'weight');
                 }}
               >
-                {/* Keep the weight form layout consistent with the calories form */}
                 <div className="field-row">
                   <label>
                     Date
